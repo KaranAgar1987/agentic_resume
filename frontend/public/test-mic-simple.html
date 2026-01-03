@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Microphone Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 16px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        #status {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            background: #f0f0f0;
+        }
+        .success { background: #d4edda; color: #155724; }
+        .error { background: #f8d7da; color: #721c24; }
+    </style>
+</head>
+<body>
+    <h1>Microphone Permission Test</h1>
+    <button onclick="testMic()">Test Microphone</button>
+    <div id="status"></div>
+
+    <script>
+        async function testMic() {
+            const statusDiv = document.getElementById('status');
+            statusDiv.innerHTML = 'Testing...';
+            statusDiv.className = '';
+
+            try {
+                // Check if API exists
+                if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                    statusDiv.innerHTML = '❌ Browser does not support microphone API';
+                    statusDiv.className = 'error';
+                    return;
+                }
+
+                // Request access
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                
+                if (stream) {
+                    const tracks = stream.getAudioTracks();
+                    if (tracks.length > 0) {
+                        statusDiv.innerHTML = `✅ SUCCESS!<br>Microphone: ${tracks[0].label || 'Unknown'}<br><br>Permissions are working correctly!`;
+                        statusDiv.className = 'success';
+                        
+                        // Stop stream
+                        stream.getTracks().forEach(track => track.stop());
+                    } else {
+                        statusDiv.innerHTML = '❌ No audio tracks found';
+                        statusDiv.className = 'error';
+                    }
+                }
+            } catch (err) {
+                let msg = '';
+                switch (err.name) {
+                    case 'NotAllowedError':
+                    case 'PermissionDeniedError':
+                        msg = '❌ PERMISSION DENIED<br><br>Fix steps:<br>1. macOS: System Preferences → Security & Privacy → Microphone → Enable your browser<br>2. Refresh this page<br>3. Click "Allow" when browser asks<br>4. Try Chrome if Safari doesn\'t work';
+                        break;
+                    case 'NotFoundError':
+                        msg = '❌ No microphone found. Connect a microphone.';
+                        break;
+                    case 'NotReadableError':
+                        msg = '❌ Microphone is being used by another app. Close other apps.';
+                        break;
+                    default:
+                        msg = `❌ Error: ${err.name}<br>${err.message}`;
+                }
+                statusDiv.innerHTML = msg;
+                statusDiv.className = 'error';
+            }
+        }
+
+        // Auto-test on load
+        window.addEventListener('load', () => {
+            console.log('Page loaded. Click the button to test microphone.');
+        });
+    </script>
+</body>
+</html>
+
