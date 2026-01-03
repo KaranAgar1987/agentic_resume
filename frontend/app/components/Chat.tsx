@@ -1,9 +1,11 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { apiClient, ChatResponse } from '@/lib/api';
 import VoiceInput from './VoiceInput';
 import VoiceOutput from './VoiceOutput';
+import { Send } from 'lucide-react';
 
 interface Message {
   id: string;
@@ -91,58 +93,98 @@ export default function Chat() {
   return (
     <div className="flex flex-col h-full">
       {/* Messages */}
-      <div className="flex-1 overflow-y-auto p-3 space-y-3">
-        {messages.length === 0 && (
-          <div className="text-center text-gray-500 mt-8">
-            <p className="text-lg font-semibold mb-2">Welcome!</p>
-            <p>Ask me anything about Karan's experience, skills, or achievements.</p>
-            <p className="text-sm mt-2">Try: "Tell me about your QE experience"</p>
-          </div>
-        )}
-        
-        {messages.map((message) => (
-          <div
-            key={message.id}
-            className={`flex ${message.sender === 'user' ? 'justify-end' : 'justify-start'}`}
-          >
-            <div
-              className={`max-w-[80%] rounded-lg px-4 py-2 ${
-                message.sender === 'user'
-                  ? 'bg-blue-600 text-white'
-                  : 'bg-gray-200 text-gray-800'
-              }`}
+      <div className="flex-1 overflow-y-auto p-4 space-y-4">
+        <AnimatePresence>
+          {messages.length === 0 && (
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              className="text-center text-gray-500 dark:text-gray-400 mt-12"
             >
-              <p className="whitespace-pre-wrap">{message.text}</p>
-              <div className="flex items-center justify-between mt-1">
-                <p className="text-xs opacity-70">
-                  {message.timestamp.toLocaleTimeString()}
-                </p>
-                {message.sender === 'agent' && (
-                  <VoiceOutput text={message.text} />
-                )}
-              </div>
-            </div>
-          </div>
-        ))}
+              <p className="text-xl font-bold mb-2 dark:text-white">Welcome!</p>
+              <p className="text-sm">Ask me anything about Karan's experience, skills, or achievements.</p>
+              <p className="text-xs mt-2 text-gray-400 dark:text-gray-500">Try: "Tell me about your QE experience"</p>
+            </motion.div>
+          )}
+        </AnimatePresence>
         
-        {loading && (
-          <div className="flex justify-start">
-            <div className="bg-gray-200 rounded-lg px-4 py-2">
-              <div className="flex space-x-2">
-                <div className="w-2 h-2 bg-gray-500 rounded-full animate-bounce" style={{ animationDelay: '0ms' }}></div>
-                <div className="w-2 h-2 bg-gray-500 rounded-full animate-bounce" style={{ animationDelay: '150ms' }}></div>
-                <div className="w-2 h-2 bg-gray-500 rounded-full animate-bounce" style={{ animationDelay: '300ms' }}></div>
+        <AnimatePresence>
+          {messages.map((message, index) => (
+            <motion.div
+              key={message.id}
+              initial={{ opacity: 0, y: 20, scale: 0.95 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              transition={{ 
+                duration: 0.3,
+                delay: index * 0.05,
+                type: 'spring',
+                stiffness: 100
+              }}
+              className={`flex ${message.sender === 'user' ? 'justify-end' : 'justify-start'}`}
+            >
+              <div
+                className={`max-w-[80%] rounded-2xl px-5 py-3 shadow-lg ${
+                  message.sender === 'user'
+                    ? 'bg-blue-600 dark:bg-blue-500 text-white'
+                    : 'bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-gray-100'
+                } transition-colors duration-200`}
+              >
+                <p className="whitespace-pre-wrap text-sm leading-relaxed">{message.text}</p>
+                <div className="flex items-center justify-between mt-2 gap-2">
+                  <p className="text-xs opacity-70 flex-shrink-0">
+                    {message.timestamp.toLocaleTimeString()}
+                  </p>
+                  {message.sender === 'agent' && (
+                    <div onClick={(e) => e.stopPropagation()} onMouseDown={(e) => e.stopPropagation()}>
+                      <VoiceOutput text={message.text} />
+                    </div>
+                  )}
+                </div>
               </div>
-            </div>
-          </div>
-        )}
+            </motion.div>
+          ))}
+        </AnimatePresence>
+        
+        <AnimatePresence>
+          {loading && (
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              className="flex justify-start"
+            >
+              <div className="bg-gray-100 dark:bg-gray-700 rounded-2xl px-5 py-3 shadow-lg">
+                <div className="flex space-x-2">
+                  {[0, 1, 2].map((i) => (
+                    <motion.div
+                      key={i}
+                      className="w-2 h-2 bg-gray-500 dark:bg-gray-400 rounded-full"
+                      animate={{
+                        y: [0, -8, 0],
+                        opacity: [0.5, 1, 0.5],
+                      }}
+                      transition={{
+                        duration: 0.6,
+                        repeat: Infinity,
+                        delay: i * 0.2,
+                        ease: 'easeInOut',
+                      }}
+                    />
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
         
         <div ref={messagesEndRef} />
       </div>
 
       {/* Input */}
-      <div className="border-t border-gray-200 p-3 bg-white flex-shrink-0">
-        <div className="flex space-x-2">
+      <div className="border-t border-gray-200 dark:border-gray-700 p-4 bg-white dark:bg-gray-800 flex-shrink-0 transition-colors duration-300">
+        <div className="flex space-x-3">
           <VoiceInput
             onTranscribed={(text) => {
               setInput(text);
@@ -158,18 +200,20 @@ export default function Chat() {
             onKeyPress={handleKeyPress}
             placeholder="Ask a question..."
             disabled={loading}
-            className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-100"
+            className="flex-1 px-5 py-3 border-2 border-gray-300 dark:border-gray-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:border-transparent disabled:bg-gray-100 dark:disabled:bg-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 transition-all duration-200"
           />
-          <button
+          <motion.button
             onClick={handleSend}
             disabled={loading || !input.trim()}
-            className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors"
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            className="px-6 py-3 bg-blue-600 dark:bg-blue-500 text-white rounded-xl hover:bg-blue-700 dark:hover:bg-blue-600 disabled:bg-gray-400 dark:disabled:bg-gray-600 disabled:cursor-not-allowed transition-colors duration-200 flex items-center gap-2 font-semibold shadow-lg"
           >
-            Send
-          </button>
+            <Send className="w-4 h-4" />
+            <span>Send</span>
+          </motion.button>
         </div>
       </div>
     </div>
   );
 }
-

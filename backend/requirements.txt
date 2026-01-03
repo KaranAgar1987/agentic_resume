@@ -34,6 +34,7 @@ openai-whisper>=20231117
 # TTS is optional and can cause dependency conflicts - install separately if needed
 # TTS>=0.20.0
 openai>=1.0.0  # Optional: for Whisper API
+pydub>=0.25.0  # For audio format conversion
 
 # CORS (built into FastAPI)
 

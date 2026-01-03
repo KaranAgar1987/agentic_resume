@@ -2,6 +2,8 @@
 
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
+import { motion } from 'framer-motion';
+import { Download, Mail, MapPin, Linkedin } from 'lucide-react';
 
 interface ProfileData {
   name: string;
@@ -32,68 +34,113 @@ export default function ProfileHeader() {
       .catch(err => console.error('Failed to fetch profile:', err));
   }, []);
 
+  const resumeUrl = '/resume/Karan_Agarwal_Test_Architect_SVP.docx';
+
   return (
-    <header className="bg-white shadow-lg border-b-4 border-blue-600 flex-shrink-0">
-      <div className="container mx-auto px-4 py-4 max-w-7xl">
-        <div className="flex flex-col md:flex-row items-center md:items-start gap-4">
+    <motion.header 
+      initial={{ y: -50, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.6, ease: 'easeOut' }}
+      className="bg-white dark:bg-gray-900 border-b-2 border-blue-600 dark:border-blue-500 flex-shrink-0 transition-colors duration-300"
+    >
+      <div className="container mx-auto px-6 py-6 max-w-7xl">
+        <div className="flex flex-col md:flex-row items-center md:items-start gap-6">
           {/* Photo Section */}
-          <div className="flex-shrink-0">
-            <div className="relative w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden border-4 border-blue-600 shadow-xl bg-gradient-to-br from-blue-100 to-blue-200">
+          <motion.div 
+            className="flex-shrink-0"
+            initial={{ scale: 0 }}
+            animate={{ scale: 1 }}
+            transition={{ delay: 0.2, type: 'spring', stiffness: 200 }}
+          >
+            <div className="relative w-36 h-36 md:w-44 md:h-44 rounded-full overflow-hidden border-4 border-blue-600 dark:border-blue-500 shadow-2xl ring-4 ring-blue-100 dark:ring-blue-900/50">
               <Image
                 src="/profile-photo.png"
                 alt={profile.name}
                 fill
                 className="object-cover"
                 priority
-                sizes="(max-width: 768px) 128px, 160px"
+                sizes="(max-width: 768px) 144px, 176px"
               />
             </div>
-          </div>
+          </motion.div>
 
           {/* Info Section */}
           <div className="flex-1 text-center md:text-left">
-            <h1 className="text-2xl md:text-3xl font-bold text-gray-900 mb-1">
+            <motion.h1 
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.3, duration: 0.5 }}
+              className="text-5xl md:text-6xl font-black text-gray-900 dark:text-white mb-2 tracking-tight"
+            >
               {profile.name}
-            </h1>
-            <p className="text-lg md:text-xl text-blue-600 font-semibold mb-2">
+            </motion.h1>
+            <motion.p 
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.4, duration: 0.5 }}
+              className="text-xl md:text-2xl text-blue-600 dark:text-blue-400 font-bold mb-4"
+            >
               {profile.title}
-            </p>
+            </motion.p>
             
             {/* Contact Info */}
-            <div className="flex flex-wrap justify-center md:justify-start gap-3 text-xs md:text-sm text-gray-600 mb-2">
-              <div className="flex items-center gap-1">
-                <span className="text-gray-400">📍</span>
+            <motion.div 
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.5, duration: 0.5 }}
+              className="flex flex-wrap justify-center md:justify-start gap-4 text-sm text-gray-700 dark:text-gray-300 mb-4"
+            >
+              <a 
+                href={`mailto:${profile.email}`} 
+                className="flex items-center gap-2 hover:text-blue-600 dark:hover:text-blue-400 transition-colors duration-200"
+              >
+                <Mail className="w-4 h-4" />
+                <span>{profile.email}</span>
+              </a>
+              <div className="flex items-center gap-2">
+                <MapPin className="w-4 h-4" />
                 <span>{profile.location}</span>
               </div>
-              <div className="flex items-center gap-1">
-                <span className="text-gray-400">✉️</span>
-                <a href={`mailto:${profile.email}`} className="hover:text-blue-600 transition-colors">
-                  {profile.email}
-                </a>
-              </div>
-              <div className="flex items-center gap-1">
-                <span className="text-gray-400">💼</span>
-                <a 
-                  href={`https://${profile.linkedin}`} 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="hover:text-blue-600 transition-colors"
-                >
-                  LinkedIn
-                </a>
-              </div>
-            </div>
+              <a 
+                href={`https://${profile.linkedin}`} 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 hover:text-blue-600 dark:hover:text-blue-400 transition-colors duration-200"
+              >
+                <Linkedin className="w-4 h-4" />
+                <span>LinkedIn</span>
+              </a>
+            </motion.div>
+
+            {/* Download Resume Button */}
+            <motion.a
+              href={resumeUrl}
+              download
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.6, duration: 0.5 }}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 dark:bg-blue-500 text-white font-semibold rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 mb-4"
+            >
+              <Download className="w-5 h-5" />
+              <span>Download Resume</span>
+            </motion.a>
 
             {/* Summary */}
-            <div className="mt-2 p-3 bg-gradient-to-r from-blue-50 to-slate-50 rounded-lg border-l-4 border-blue-600">
-              <p className="text-gray-700 text-sm leading-snug">
+            <motion.div 
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.7, duration: 0.5 }}
+              className="mt-4 p-4 bg-gray-50 dark:bg-gray-800/50 rounded-lg border-l-4 border-blue-600 dark:border-blue-500"
+            >
+              <p className="text-gray-700 dark:text-gray-300 text-sm md:text-base leading-relaxed">
                 {profile.summary}
               </p>
-            </div>
+            </motion.div>
           </div>
         </div>
       </div>
-    </header>
+    </motion.header>
   );
 }
-
