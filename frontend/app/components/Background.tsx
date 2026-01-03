@@ -45,27 +45,27 @@ export default function Background() {
   }, []);
 
   return (
-    <div className="bg-white rounded-xl shadow-lg border border-gray-200 p-6">
-      <h2 className="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-2">
-        <span className="text-3xl">📚</span>
+    <div className="bg-white rounded-xl shadow-lg border border-gray-200 p-4">
+      <h2 className="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
+        <span className="text-2xl">📚</span>
         Professional Background
       </h2>
       
-      <div className="space-y-6">
+      <div className="space-y-4">
         {experiences.map((exp, index) => (
           <div key={index} className="relative pl-8 pb-6 border-l-2 border-gray-300 last:border-l-0 last:pb-0">
             <div className="absolute -left-2 top-0 w-4 h-4 bg-blue-600 rounded-full border-2 border-white"></div>
             
-            <div className="mb-2">
-              <h3 className="font-bold text-lg text-gray-900">{exp.role}</h3>
-              <p className="text-blue-600 font-semibold">{exp.company}</p>
-              <p className="text-sm text-gray-500">{exp.period}</p>
+            <div className="mb-1.5">
+              <h3 className="font-bold text-sm text-gray-900">{exp.role}</h3>
+              <p className="text-blue-600 font-semibold text-xs">{exp.company}</p>
+              <p className="text-xs text-gray-500">{exp.period}</p>
             </div>
             
-            <ul className="mt-3 space-y-2">
+            <ul className="mt-2 space-y-1">
               {exp.highlights.map((highlight, hIndex) => (
-                <li key={hIndex} className="text-gray-700 text-sm flex items-start gap-2">
-                  <span className="text-blue-500 mt-1">•</span>
+                <li key={hIndex} className="text-gray-700 text-xs flex items-start gap-1.5">
+                  <span className="text-blue-500 mt-0.5">•</span>
                   <span>{highlight}</span>
                 </li>
               ))}
@@ -74,8 +74,8 @@ export default function Background() {
         ))}
       </div>
 
-      <div className="mt-6 p-4 bg-gradient-to-r from-blue-50 to-slate-50 rounded-lg">
-        <p className="text-sm text-gray-700">
+      <div className="mt-4 p-3 bg-gradient-to-r from-blue-50 to-slate-50 rounded-lg">
+        <p className="text-xs text-gray-700">
           <strong>15+ years</strong> of experience in building QE organizations and architecting 
           test automation frameworks for enterprise-scale applications.
         </p>

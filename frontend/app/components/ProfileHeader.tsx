@@ -33,50 +33,45 @@ export default function ProfileHeader() {
   }, []);
 
   return (
-    <header className="bg-white shadow-lg border-b-4 border-blue-600">
-      <div className="container mx-auto px-4 py-8 max-w-7xl">
-        <div className="flex flex-col md:flex-row items-center md:items-start gap-6">
+    <header className="bg-white shadow-lg border-b-4 border-blue-600 flex-shrink-0">
+      <div className="container mx-auto px-4 py-4 max-w-7xl">
+        <div className="flex flex-col md:flex-row items-center md:items-start gap-4">
           {/* Photo Section */}
           <div className="flex-shrink-0">
-            <div className="relative w-48 h-48 rounded-full overflow-hidden border-4 border-blue-600 shadow-xl bg-gradient-to-br from-blue-100 to-blue-200">
-              {profile.photoUrl ? (
-                <Image
-                  src={profile.photoUrl}
-                  alt={profile.name}
-                  fill
-                  className="object-cover"
-                  priority
-                />
-              ) : (
-                <div className="w-full h-full flex items-center justify-center text-blue-600 text-6xl font-bold">
-                  {profile.name.split(' ').map(n => n[0]).join('')}
-                </div>
-              )}
+            <div className="relative w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden border-4 border-blue-600 shadow-xl bg-gradient-to-br from-blue-100 to-blue-200">
+              <Image
+                src="/profile-photo.png"
+                alt={profile.name}
+                fill
+                className="object-cover"
+                priority
+                sizes="(max-width: 768px) 128px, 160px"
+              />
             </div>
           </div>
 
           {/* Info Section */}
           <div className="flex-1 text-center md:text-left">
-            <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-2">
+            <h1 className="text-2xl md:text-3xl font-bold text-gray-900 mb-1">
               {profile.name}
             </h1>
-            <p className="text-xl md:text-2xl text-blue-600 font-semibold mb-4">
+            <p className="text-lg md:text-xl text-blue-600 font-semibold mb-2">
               {profile.title}
             </p>
             
             {/* Contact Info */}
-            <div className="flex flex-wrap justify-center md:justify-start gap-4 text-sm text-gray-600 mb-4">
-              <div className="flex items-center gap-2">
+            <div className="flex flex-wrap justify-center md:justify-start gap-3 text-xs md:text-sm text-gray-600 mb-2">
+              <div className="flex items-center gap-1">
                 <span className="text-gray-400">📍</span>
                 <span>{profile.location}</span>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1">
                 <span className="text-gray-400">✉️</span>
                 <a href={`mailto:${profile.email}`} className="hover:text-blue-600 transition-colors">
                   {profile.email}
                 </a>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1">
                 <span className="text-gray-400">💼</span>
                 <a 
                   href={`https://${profile.linkedin}`} 
@@ -90,8 +85,8 @@ export default function ProfileHeader() {
             </div>
 
             {/* Summary */}
-            <div className="mt-4 p-4 bg-gradient-to-r from-blue-50 to-slate-50 rounded-lg border-l-4 border-blue-600">
-              <p className="text-gray-700 leading-relaxed">
+            <div className="mt-2 p-3 bg-gradient-to-r from-blue-50 to-slate-50 rounded-lg border-l-4 border-blue-600">
+              <p className="text-gray-700 text-sm leading-snug">
                 {profile.summary}
               </p>
             </div>

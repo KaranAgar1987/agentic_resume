@@ -50,22 +50,22 @@ export default function KeySkills() {
   }, []);
 
   return (
-    <div className="bg-white rounded-xl shadow-lg border border-gray-200 p-6">
-      <h2 className="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-2">
-        <span className="text-3xl">🎯</span>
+    <div className="bg-white rounded-xl shadow-lg border border-gray-200 p-4">
+      <h2 className="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
+        <span className="text-2xl">🎯</span>
         Key Skills
       </h2>
       
-      <div className="space-y-6">
+      <div className="space-y-4">
         {skills.map((skillGroup, index) => (
           <div key={index} className="border-l-4 border-blue-500 pl-4">
-            <h3 className="font-semibold text-gray-800 mb-2 text-lg">
+            <h3 className="font-semibold text-gray-800 mb-1.5 text-sm">
               {skillGroup.category}
             </h3>
-            <ul className="space-y-2">
+            <ul className="space-y-1">
               {skillGroup.items.map((item, itemIndex) => (
-                <li key={itemIndex} className="text-gray-600 flex items-start gap-2">
-                  <span className="text-blue-500 mt-1">▸</span>
+                <li key={itemIndex} className="text-gray-600 text-xs flex items-start gap-1.5">
+                  <span className="text-blue-500 mt-0.5">▸</span>
                   <span>{item}</span>
                 </li>
               ))}

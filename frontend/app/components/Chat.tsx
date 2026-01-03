@@ -89,9 +89,9 @@ export default function Chat() {
   };
 
   return (
-    <div className="flex flex-col h-full max-w-4xl mx-auto">
+    <div className="flex flex-col h-full">
       {/* Messages */}
-      <div className="flex-1 overflow-y-auto p-4 space-y-4">
+      <div className="flex-1 overflow-y-auto p-3 space-y-3">
         {messages.length === 0 && (
           <div className="text-center text-gray-500 mt-8">
             <p className="text-lg font-semibold mb-2">Welcome!</p>
@@ -141,7 +141,7 @@ export default function Chat() {
       </div>
 
       {/* Input */}
-      <div className="border-t border-gray-200 p-4 bg-white">
+      <div className="border-t border-gray-200 p-3 bg-white flex-shrink-0">
         <div className="flex space-x-2">
           <VoiceInput
             onTranscribed={(text) => {
